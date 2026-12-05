@@ -7,13 +7,8 @@
 set -e
 
 SCRIPT_DIR="${0:A:h}"
-SRC="$SCRIPT_DIR/../../private/aws-config"
+SRC="$SCRIPT_DIR/../../files/aws-config"
 DEST="$HOME/.aws/config"
-
-if [[ ! -f "$SRC" ]]; then
-    echo "No private/aws-config found: skipping the AWS CLI config. Restore the private/ folder first (see README)."
-    exit 0
-fi
 
 mkdir -p "$HOME/.aws"
 
