@@ -83,6 +83,16 @@ Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md` (instructions for every sessio
 hook that makes Claude review a repo's stale branches before it creates a new one: merged branches
 get deleted, unmerged ones go to you to decide. Safe to run again.
 
+Then set up the personal vault:
+
+```bash
+./setup-vault.sh
+```
+
+Clones `personal-vault` and installs its nightly auto-commit job, a launchd agent that runs at
+23:55. Without it the vault's diary index goes stale and edits made on this Mac are only pushed
+when committed by hand. Safe to run again.
+
 ## Project Structure
 
 ```
@@ -93,6 +103,7 @@ factory-reset/
 ├── setup-github.sh                   # Git + SSH + GitHub auth (run separately)
 ├── setup-pedantic.sh                 # standards-kit + the /pedantic review skill (after GitHub)
 ├── setup-claude.sh                   # Global CLAUDE.md + the stale-branch check hook
+├── setup-vault.sh                    # personal-vault + its nightly auto-commit job (after GitHub)
 ├── statusline.sh                     # Claude Code terminal statusline
 ├── claude/
 │   ├── CLAUDE.md                     # ~/.claude/CLAUDE.md: global instructions for Claude Code
