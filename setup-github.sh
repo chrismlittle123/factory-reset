@@ -57,6 +57,15 @@ info "Step 6: Configuring git credential helper..."
 # Configure git to use gh as credential helper
 gh auth setup-git
 
+info "Step 7: Creating the folders that hold cloned repos..."
+# One folder per GitHub owner: clones go in ~/GitHub/<folder>/<repo>.
+#   personal  repos under the chrismlittle123 account
+#   inhouse   repos under the inhouse organisation
+for folder in personal inhouse; do
+    mkdir -p "$HOME/GitHub/$folder"
+    log "$HOME/GitHub/$folder"
+done
+
 log "GitHub setup complete!"
 echo ""
 echo "You can verify the setup by running: gh auth status"

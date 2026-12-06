@@ -63,6 +63,9 @@ Then run:
 ```
 
 Configures git user, generates an SSH key, authenticates with GitHub CLI, and uploads the SSH key.
+It also creates the folders that hold cloned repos, one per GitHub owner: `~/GitHub/personal` for
+the personal account and `~/GitHub/inhouse` for the inhouse organisation. A repo is cloned to
+`~/GitHub/<folder>/<repo>`.
 
 Then set up pedantic reviews:
 
@@ -89,9 +92,9 @@ Then set up the personal vault:
 ./setup-vault.sh
 ```
 
-Clones `personal-vault` and installs its nightly auto-commit job, a launchd agent that runs at
-23:55. Without it the vault's diary index goes stale and edits made on this Mac are only pushed
-when committed by hand. Safe to run again.
+Clones `personal-vault` to `~/GitHub/personal/personal-vault` and installs its nightly auto-commit
+job, a launchd agent that runs at 23:55. Without it the vault's diary index goes stale and edits
+made on this Mac are only pushed when committed by hand. Safe to run again.
 
 ## Project Structure
 
