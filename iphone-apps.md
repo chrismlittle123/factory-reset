@@ -25,6 +25,7 @@ Checklist for restoring an iPhone from scratch. Unlike the Mac side, App Store a
 - [ ] Railcard
 - [ ] RingGo
 - [ ] Slack
+- [ ] Starling Bank
 - [ ] Telegram
 - [ ] Todoist
 - [ ] Trainline
