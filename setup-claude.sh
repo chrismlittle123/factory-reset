@@ -42,17 +42,10 @@ jq --arg cmd "$HOOK" '
 echo "  ✓ registered in $SETTINGS"
 
 echo "[3/3] plugins..."
-# marketplace name|GitHub repo|plugin
-PLUGINS=(
-    "impeccable|pbakaus/impeccable|impeccable"
-)
-for entry in "${PLUGINS[@]}"; do
-    IFS='|' read -r market repo plugin <<< "$entry"
-    claude plugin marketplace list 2>/dev/null | grep -q "$market" \
-        || claude plugin marketplace add "$repo" >/dev/null
-    claude plugin install "$plugin@$market" >/dev/null
-    echo "  ✓ $plugin@$market"
-done
+# Both commands are no-ops when the marketplace or plugin is already there.
+claude plugin marketplace add pbakaus/impeccable >/dev/null
+claude plugin install impeccable@impeccable >/dev/null
+echo "  ✓ impeccable@impeccable"
 
 echo ""
 echo "Claude Code is set up: restart open sessions (or open /hooks) to load the hook and plugins."
