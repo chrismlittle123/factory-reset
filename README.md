@@ -84,7 +84,8 @@ Then set up Claude Code's global rules:
 
 Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md` (instructions for every session) and installs a
 hook that makes Claude review a repo's stale branches before it creates a new one: merged branches
-get deleted, unmerged ones go to you to decide. Safe to run again.
+get deleted, unmerged ones go to you to decide. It also installs Claude Code plugins: the
+[impeccable](https://github.com/pbakaus/impeccable) frontend design plugin. Safe to run again.
 
 Then set up the personal vault:
 
@@ -105,7 +106,7 @@ factory-reset/
 ├── macos-setup.sh                    # macOS system settings with verification
 ├── setup-github.sh                   # Git + SSH + GitHub auth (run separately)
 ├── setup-pedantic.sh                 # standards-kit + the /pedantic review skill (after GitHub)
-├── setup-claude.sh                   # Global CLAUDE.md + the stale-branch check hook
+├── setup-claude.sh                   # Global CLAUDE.md, stale-branch check hook, plugins
 ├── setup-vault.sh                    # personal-vault + its nightly auto-commit job (after GitHub)
 ├── statusline.sh                     # Claude Code terminal statusline
 ├── claude/
