@@ -84,8 +84,11 @@ Then set up Claude Code's global rules:
 
 Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md` (instructions for every session) and installs a
 hook that makes Claude review a repo's stale branches before it creates a new one: merged branches
-get deleted, unmerged ones go to you to decide. It also installs Claude Code plugins: the
-[impeccable](https://github.com/pbakaus/impeccable) frontend design plugin. Safe to run again.
+get deleted, unmerged ones go to you to decide. It links the skills in `claude/skills/` into
+`~/.claude/skills/`: `grilling` (with `/grill-me`), which questions you about a plan until nothing
+is left assumed, and `diagnosing-bugs`, which won't guess a bug's cause before it can reproduce it.
+It also installs Claude Code plugins: the [impeccable](https://github.com/pbakaus/impeccable)
+frontend design plugin. Safe to run again.
 
 Then set up the personal vault:
 
@@ -106,13 +109,14 @@ factory-reset/
 ├── macos-setup.sh                    # macOS system settings with verification
 ├── setup-github.sh                   # Git + SSH + GitHub auth (run separately)
 ├── setup-pedantic.sh                 # standards-kit + the /pedantic review skill (after GitHub)
-├── setup-claude.sh                   # Global CLAUDE.md, stale-branch check hook, plugins
+├── setup-claude.sh                   # Global CLAUDE.md, stale-branch check hook, skills, plugins
 ├── setup-vault.sh                    # personal-vault + its nightly auto-commit job (after GitHub)
 ├── statusline.sh                     # Claude Code terminal statusline
 ├── claude/
 │   ├── CLAUDE.md                     # ~/.claude/CLAUDE.md: global instructions for Claude Code
-│   └── hooks/
-│       └── stale-branch-check.sh     # Review stale branches before creating a new one
+│   ├── hooks/
+│   │   └── stale-branch-check.sh     # Review stale branches before creating a new one
+│   └── skills/                       # Skills linked into ~/.claude/skills/ (see its README)
 ├── iphone-apps.md                    # Manual checklist for restoring an iPhone (apps and settings)
 ├── files/
 │   ├── .zshrc                        # Custom zsh configuration
