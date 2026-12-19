@@ -86,7 +86,9 @@ Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md` (instructions for every sessio
 hook that makes Claude review a repo's stale branches before it creates a new one: merged branches
 get deleted, unmerged ones go to you to decide. It links the skills in `claude/skills/` into
 `~/.claude/skills/`: `grilling` (with `/grill-me`), which questions you about a plan until nothing
-is left assumed, and `diagnosing-bugs`, which won't guess a bug's cause before it can reproduce it.
+is left assumed, `diagnosing-bugs`, which won't guess a bug's cause before it can reproduce it, and
+`verification-before-completion`, which won't say work is done without running the command that
+proves it.
 It also installs Claude Code plugins: the [impeccable](https://github.com/pbakaus/impeccable)
 frontend design plugin. Safe to run again.
 

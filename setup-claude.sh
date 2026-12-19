@@ -8,7 +8,8 @@
 #      in ~/.claude/settings.json, so Claude reviews stale branches before
 #      creating a new one
 #   3. links each skill in claude/skills/ into ~/.claude/skills/: grilling (and
-#      /grill-me) and diagnosing-bugs, copied from mattpocock/skills
+#      /grill-me) and diagnosing-bugs, copied from mattpocock/skills, and
+#      verification-before-completion, copied from obra/superpowers
 #   4. installs Claude Code plugins: impeccable (frontend design) from the
 #      pbakaus/impeccable marketplace
 #
