@@ -92,6 +92,15 @@ proves it.
 It also installs Claude Code plugins: the [impeccable](https://github.com/pbakaus/impeccable)
 frontend design plugin. Safe to run again.
 
+Then set up page-kit:
+
+```bash
+./setup-page-kit.sh
+```
+
+Clones `page-kit` and links it in for every Claude Code and Codex session, so either can make a
+page in an approved style and get answers back from it. Safe to run again.
+
 Then set up the personal vault:
 
 ```bash
@@ -127,6 +136,7 @@ factory-reset/
 ├── setup-github.sh                   # Git + SSH + GitHub auth (run separately)
 ├── setup-pedantic.sh                 # standards-kit + the /pedantic review skill (after GitHub)
 ├── setup-claude.sh                   # Global CLAUDE.md, stale-branch check hook, skills, plugins
+├── setup-page-kit.sh                 # page-kit: pages in one style, for Claude Code and Codex (after GitHub)
 ├── setup-vault.sh                    # personal-vault + its nightly auto-commit job (after GitHub)
 ├── setup-m4.sh                       # SSH both ways between this Air and the M4 (after GitHub)
 ├── statusline.sh                     # Claude Code terminal statusline
