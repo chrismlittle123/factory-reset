@@ -102,6 +102,21 @@ Clones `personal-vault` to `~/GitHub/personal/personal-vault` and installs its n
 job, a launchd agent that runs at 23:55. Without it the vault's diary index goes stale and edits
 made on this Mac are only pushed when committed by hand. Safe to run again.
 
+Then connect this Air to the M4 MacBook Pro, with both Macs awake and on the same Wi-Fi:
+
+```bash
+./setup-m4.sh
+```
+
+Lets each Mac reach the other over SSH, so the Air can be the screen and the M4 the power behind
+it. It asks for the M4's password once, then the Air's for sudo. It makes the Air's key for the M4
+and adds `m4` and `m4-work` to `~/.ssh/config`. It turns on Remote Login for your user only and
+lets the M4's key in, and tells the M4 the Air's new address and identity. Each reset gives the Air
+a new key, so the Air's old key on the M4 is swapped for the new one. It checks both directions,
+then saves the Air's Amplify profile. `ssh m4-work` opens a session on the M4 that stays open.
+`./setup-m4.sh off` closes the Air to the M4 again. If the M4 was reset too, it stops at "Host key
+verification failed": see the top of the script. Safe to run again.
+
 ## Project Structure
 
 ```
@@ -113,6 +128,7 @@ factory-reset/
 ├── setup-pedantic.sh                 # standards-kit + the /pedantic review skill (after GitHub)
 ├── setup-claude.sh                   # Global CLAUDE.md, stale-branch check hook, skills, plugins
 ├── setup-vault.sh                    # personal-vault + its nightly auto-commit job (after GitHub)
+├── setup-m4.sh                       # SSH both ways between this Air and the M4 (after GitHub)
 ├── statusline.sh                     # Claude Code terminal statusline
 ├── claude/
 │   ├── CLAUDE.md                     # ~/.claude/CLAUDE.md: global instructions for Claude Code
